@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" font-family="Arial, sans-serif">
+  <rect width="560" height="360" fill="#ffffff"/>
+  <text x="28" y="35" font-size="22" fill="#152538" text-anchor="start" font-weight="bold">Paper recycling drive</text>
+  <text x="28" y="58" font-size="14" fill="#37465a" text-anchor="start">Mass collected (kg) by team</text>
+  <text x="40" y="292" font-size="13" fill="#37465a" text-anchor="end">0</text>
+  <line x1="54" y1="288" x2="527" y2="288" stroke="#8797a4" stroke-width="1"/>
+  <text x="40" y="249" font-size="13" fill="#37465a" text-anchor="end">5</text>
+  <line x1="54" y1="245" x2="527" y2="245" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="206" font-size="13" fill="#37465a" text-anchor="end">10</text>
+  <line x1="54" y1="202" x2="527" y2="202" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="163" font-size="13" fill="#37465a" text-anchor="end">15</text>
+  <line x1="54" y1="159" x2="527" y2="159" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="120" font-size="13" fill="#37465a" text-anchor="end">20</text>
+  <line x1="54" y1="116" x2="527" y2="116" stroke="#dce3e9" stroke-width="1"/>
+  <rect id="key-oak" x="55" y="78" width="22" height="14" fill="#0078b5"/>
+  <text x="87" y="90" font-size="15" fill="#37465a" text-anchor="start">Oak</text>
+  <rect id="oak-1" x="79" y="202.0" width="48" height="86.0" fill="#0078b5"/>
+  <text id="label-oak-1" x="103" y="307" font-size="13" fill="#37465a" text-anchor="middle">Oak</text>
+  <text x="132" y="333" font-size="14" fill="#37465a" text-anchor="middle" font-weight="bold">Week 1</text>
+  <rect id="oak-2" x="237" y="176.2" width="48" height="111.8" fill="#0078b5"/>
+  <text id="label-oak-2" x="261" y="307" font-size="13" fill="#37465a" text-anchor="middle">Oak</text>
+  <text x="290" y="333" font-size="14" fill="#37465a" text-anchor="middle" font-weight="bold">Week 2</text>
+  <rect id="oak-3" x="395" y="159.0" width="48" height="129.0" fill="#0078b5"/>
+  <text id="label-oak-3" x="419" y="307" font-size="13" fill="#37465a" text-anchor="middle">Oak</text>
+  <text x="448" y="333" font-size="14" fill="#37465a" text-anchor="middle" font-weight="bold">Week 3</text>
+  <rect id="key-elm" x="175" y="78" width="22" height="14" fill="#e54716"/>
+  <text x="207" y="90" font-size="15" fill="#37465a" text-anchor="start">Elm</text>
+  <rect id="elm-1" x="137" y="227.8" width="48" height="60.2" fill="#e54716"/>
+  <text id="label-elm-1" x="161" y="307" font-size="13" fill="#37465a" text-anchor="middle">Elm</text>
+  <rect id="elm-2" x="295" y="150.4" width="48" height="137.6" fill="#e54716"/>
+  <text id="label-elm-2" x="319" y="307" font-size="13" fill="#37465a" text-anchor="middle">Elm</text>
+  <rect id="elm-3" x="453" y="133.2" width="48" height="154.8" fill="#e54716"/>
+  <text id="label-elm-3" x="477" y="307" font-size="13" fill="#37465a" text-anchor="middle">Elm</text>
+</svg>

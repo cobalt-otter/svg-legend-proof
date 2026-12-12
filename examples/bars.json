@@ -1,0 +1,31 @@
+{
+  "series": [
+    {
+      "name": "Oak",
+      "marks": [
+        "oak-1",
+        "oak-2",
+        "oak-3"
+      ],
+      "legend": "key-oak",
+      "label": "label-oak-1"
+    },
+    {
+      "name": "Elm",
+      "marks": [
+        "elm-1",
+        "elm-2",
+        "elm-3"
+      ],
+      "legend": "key-elm",
+      "label": "label-elm-1"
+    }
+  ],
+  "pairs": [
+    [
+      "Oak",
+      "Elm"
+    ]
+  ],
+  "threshold": 12
+}

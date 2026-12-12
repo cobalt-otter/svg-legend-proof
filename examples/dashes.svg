@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" font-family="Arial, sans-serif">
+  <rect width="560" height="360" fill="#ffffff"/>
+  <text x="28" y="35" font-size="22" fill="#152538" text-anchor="start" font-weight="bold">Seedling growth</text>
+  <text x="28" y="58" font-size="14" fill="#37465a" text-anchor="start">Height (cm) by week after planting</text>
+  <text x="40" y="292" font-size="13" fill="#37465a" text-anchor="end">0</text>
+  <line x1="54" y1="288" x2="527" y2="288" stroke="#8797a4" stroke-width="1"/>
+  <text x="40" y="249" font-size="13" fill="#37465a" text-anchor="end">5</text>
+  <line x1="54" y1="245" x2="527" y2="245" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="206" font-size="13" fill="#37465a" text-anchor="end">10</text>
+  <line x1="54" y1="202" x2="527" y2="202" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="163" font-size="13" fill="#37465a" text-anchor="end">15</text>
+  <line x1="54" y1="159" x2="527" y2="159" stroke="#dce3e9" stroke-width="1"/>
+  <text x="40" y="120" font-size="13" fill="#37465a" text-anchor="end">20</text>
+  <line x1="54" y1="116" x2="527" y2="116" stroke="#dce3e9" stroke-width="1"/>
+  <text x="55" y="312" font-size="13" fill="#37465a" text-anchor="middle">1</text>
+  <text x="149" y="312" font-size="13" fill="#37465a" text-anchor="middle">2</text>
+  <text x="243" y="312" font-size="13" fill="#37465a" text-anchor="middle">3</text>
+  <text x="337" y="312" font-size="13" fill="#37465a" text-anchor="middle">4</text>
+  <text x="431" y="312" font-size="13" fill="#37465a" text-anchor="middle">5</text>
+  <text x="525" y="312" font-size="13" fill="#37465a" text-anchor="middle">6</text>
+  <text x="290" y="339" font-size="14" fill="#37465a" text-anchor="middle" font-weight="bold">Week</text>
+  <line x1="55" y1="85" x2="109" y2="85" stroke="#0078b5" stroke-width="3.5" id="key-east"/>
+  <text x="119" y="90" font-size="15" fill="#37465a" text-anchor="start">East</text>
+  <polyline id="east" points="55,270.8 149,245.0 243,210.6 337,193.4 431,150.4 525,133.2" stroke="#0078b5" stroke-width="3.5" fill="none"/>
+  <line x1="211" y1="85" x2="265" y2="85" stroke="#e54716" stroke-width="3.5" id="key-west" stroke-dasharray="9 6"/>
+  <text x="275" y="90" font-size="15" fill="#37465a" text-anchor="start">West</text>
+  <polyline id="west" points="55,262.2 149,236.4 243,219.2 337,176.2 431,159.0 525,124.6" stroke="#e54716" stroke-width="3.5" fill="none" stroke-dasharray="9 6"/>
+  <line x1="367" y1="85" x2="421" y2="85" stroke="#223750" stroke-width="3.5" id="key-north"/>
+  <text x="431" y="90" font-size="15" fill="#37465a" text-anchor="start">North</text>
+  <polyline id="north" points="55,279.4 149,270.8 243,253.6 337,245.0 431,219.2 525,202.0" stroke="#223750" stroke-width="3.5" fill="none"/>
+</svg>

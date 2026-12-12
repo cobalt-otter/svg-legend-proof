@@ -1,0 +1,36 @@
+{
+  "series": [
+    {
+      "name": "East",
+      "marks": [
+        "east"
+      ],
+      "legend": "key-east"
+    },
+    {
+      "name": "West",
+      "marks": [
+        "west"
+      ],
+      "legend": "key-west"
+    },
+    {
+      "name": "North",
+      "marks": [
+        "north"
+      ],
+      "legend": "key-north"
+    }
+  ],
+  "pairs": [
+    [
+      "East",
+      "West"
+    ],
+    [
+      "West",
+      "North"
+    ]
+  ],
+  "threshold": 12
+}
