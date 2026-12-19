@@ -123,6 +123,14 @@ class SelectedGeometryTests(unittest.TestCase):
         report = self.check(style=style)
         self.assertEqual(report["pairs"][0]["cues"], ["dash"])
 
+    def test_polyline_dash_uses_total_length_including_bends(self):
+        key = '<polyline points="0,0 3,4 3,8"/>'
+        report = self.check(key=key, style='stroke-dasharray="9 6"')
+        self.assertEqual(report["warning_count"], 2)
+        self.assertTrue(report["series"][0]["legend_short_dash"])
+        report = self.check(key=key, style='stroke-dasharray="8 6"')
+        self.assertEqual(report["pairs"][0]["cues"], ["dash"])
+
     def test_short_data_and_key_are_both_effectively_solid(self):
         report = self.check(mark='<line x2="5"/>', key='<line x2="8"/>', style='stroke-dasharray="9"')
         a = report["series"][0]

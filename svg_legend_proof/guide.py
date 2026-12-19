@@ -285,7 +285,13 @@ def run(chart_path, output, lang):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__ + " 按编号选择图形，生成可复用的系列映射。")
+    parser = argparse.ArgumentParser(
+        prog="python3 -m svg_legend_proof.guide",
+        description=__doc__ + " 按编号选择图形，生成可复用的系列映射。",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Practice · 练习（中文向导请在末尾加 --lang zh）\n"
+               "  %(prog)s examples/lines.svg -o proof-lines",
+    )
     parser.add_argument("chart", type=Path, help="plain SVG chart / 普通 SVG 图表")
     parser.add_argument("-o", "--output", required=True, type=Path, help="new output folder / 新输出目录")
     parser.add_argument("--lang", choices=["en", "zh"], default="en", help="guide language / 向导语言")

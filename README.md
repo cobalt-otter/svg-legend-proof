@@ -25,13 +25,25 @@ The first command **intentionally exits 1** after writing two warnings. The seco
 python3 -m svg_legend_proof --guide chart.svg -o proof-mine
 ```
 
-The guide shows 12 shapes at a time. Type `/find East` to search IDs and text or `/find #0078b5` to search colors. Use `/next`, `/prev` and `/list` to browse or reset. Numbers stay the same. At any prompt, `/back` undoes one answer, `/review` shows your choices and `/quit` cancels. The original `python3 -m svg_legend_proof.guide` command still works.
+The guide shows 12 shapes at a time. Type `/find East` to search IDs and text or `/find #0078b5` to search colors. Use `/next`, `/prev` and `/list` to browse or reset. Numbers stay the same. At any prompt, `/back` undoes one answer, `/review` shows your choices and `/quit` cancels.
 
 1. Find your data and legend shapes in the numbered list. Enter a series name, the number of its line or all its bar numbers separated by spaces (or a consecutive range such as `7-12`), and the number of its matching legend sample. Pick the short line or color swatch in the legend.
 2. If the chart also prints that name **next to the data**, select the text number. Otherwise press Enter. Leave this blank for text found only in the legend.
 3. Enter at least two series in the order you want compared. Leave the next name blank to finish. The guide saves a reusable `map.json` with the results. It reads the chart once at startup. Restart if you re-export while choosing. Very long IDs can trigger a fallback to numbered references.
 
-To practice with `examples/lines.svg`, enter `East`, `23`, `21`, Enter for no label, then `West`, `26`, `24`, Enter for no label and Enter again to finish. These numbers refer to this example only.
+To practice with the included chart, use the original standalone guide. It takes the chart path and a new output folder.
+
+```sh
+python3 -m svg_legend_proof.guide examples/lines.svg -o proof-lines
+```
+
+Enter `East`, `23`, `21`, Enter for no label, then `West`, `26`, `24`, Enter for no label and Enter again to finish. These numbers refer to this example only. Expect **one warning and exit 1**. The guide saves `proof-lines/map.json`. Replay it without answering the prompts again.
+
+```sh
+python3 -m svg_legend_proof examples/lines.svg proof-lines/map.json -o proof-lines-again
+```
+
+For your own chart, list the elements or replay the map you saved in `proof-mine`.
 
 ```sh
 python3 -m svg_legend_proof chart.svg --list
@@ -60,7 +72,7 @@ You can also write the map yourself. Use SVG IDs without a leading `#`, or the `
 
 Each solid fill or stroke is converted to an 8-bit gray level by rounding `0.2126 R + 0.7152 G + 0.0722 B` on RGB byte values. The same conversion drives the picture and the numbers. If the absolute difference in **either** the chart or its keys is at most `threshold` (an integer from 0 to 255, default 12), the pair needs a second cue. This is an adjustable screening rule. It has no calibrated perceptual or printer cutoff.
 
-A distinct dash pattern or marker shape must carry through to the matching keys. For straight `line` elements with zero dash offset, a first dash that covers the entire line gives no usable gap. Different names on two assigned direct labels also count. A matching color alone, two identical dashes, or two different IDs for the same marker shape do not establish a second cue. Always inspect the chart at final size. Tiny symbols, short dashes, overlaps, paper and toner can change the result. Even a report with zero warnings cannot guarantee readability or print quality.
+A distinct dash pattern or marker shape must carry through to the matching keys. For `line` and `polyline` elements with zero dash offset, a first dash that covers the entire line gives no usable gap. Different names on two assigned direct labels also count. A matching color alone, two identical dashes, or two different IDs for the same marker shape do not establish a second cue. Always inspect the chart at final size. Tiny symbols, short dashes, overlaps, paper and toner can change the result. Even a report with zero warnings cannot guarantee readability or print quality.
 
 ## Scope and tests
 

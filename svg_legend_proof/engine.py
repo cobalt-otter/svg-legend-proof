@@ -1,7 +1,7 @@
 """Check explicitly mapped SVG series and their legend samples."""
 
 from itertools import groupby
-from math import hypot
+from math import dist, fsum, hypot
 import xml.etree.ElementTree as ET
 
 from ._path import validate_path
@@ -96,13 +96,15 @@ def _inspect_mark(chart, el):
         span = hypot(*(length(el.get(k+"1", "0")) - length(el.get(k+"2", "0")) for k in "xy"))
         if span == 0:
             raise ValueError("mapped line has zero length")
-        if normalized != "solid" and length(style.get("stroke-dashoffset", "0").removesuffix("%")) == 0:
+    elif kind == "polyline":
+        points = vertices(el, 2)
+        span = fsum(dist(points[i - 1], points[i]) for i in range(1, len(points)))
+        if span == 0:
+            raise ValueError("mapped polyline has zero length")
+    if kind in {"line", "polyline"} and normalized != "solid":
+        if length(style.get("stroke-dashoffset", "0").removesuffix("%")) == 0:
             # Normalization can rotate the sequence. Read its actual first dash.
             short = span <= length(pattern.replace(",", " ").split()[0])
-    if kind == "polyline":
-        points = vertices(el, 2)
-        if all(p == points[0] for p in points):
-            raise ValueError("mapped polyline has zero length")
     if kind == "path":
         validate_path(el.get("d", ""))
     markers = set()

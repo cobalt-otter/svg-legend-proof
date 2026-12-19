@@ -42,6 +42,33 @@ class EntryTests(unittest.TestCase):
                 self.assertNotIn('__main__.py', text)
         self.assertIn('向导', self.call(CHART, '--lang', 'zh'))
 
+    def test_standalone_guide_names_the_module_and_shows_a_runnable_example(self):
+        command = [sys.executable, '-B', '-m', 'svg_legend_proof.guide']
+        for args, code in [((), 2), (('--help',), 0)]:
+            with self.subTest(args=args):
+                result = subprocess.run([*command, *args], cwd=ROOT, capture_output=True,
+                                        encoding='utf-8', timeout=10)
+                self.assertEqual(result.returncode, code)
+                self.assertIn('python3 -m svg_legend_proof.guide', result.stdout + result.stderr)
+                if args:
+                    self.assertIn('examples/lines.svg -o proof-lines', result.stdout)
+
+    def test_standalone_guide_readme_practice(self):
+        for name, flags in [('README.md', []), ('README.zh-CN.md', ['--lang', 'zh'])]:
+            with self.subTest(name=name):
+                args = ['-m', 'svg_legend_proof.guide', 'examples/lines.svg', '-o', 'proof-lines']
+                example = ' '.join(['python3', *args, *flags])
+                self.assertIn(example, (ROOT / name).read_text(encoding='utf-8').splitlines())
+                output = self.base / name / 'proof-lines'
+                output.parent.mkdir()
+                args[-1] = output
+                result = subprocess.run([sys.executable, '-B', *args, *flags], cwd=ROOT,
+                                        input='East\n23\n21\n\nWest\n26\n24\n\n\n',
+                                        capture_output=True, encoding='utf-8', timeout=10)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertTrue((output / 'map.json').is_file())
+                self.assertEqual(json.loads((output / 'report.json').read_bytes())['warning_count'], 1)
+
     def test_integrated_guide_and_replay(self):
         text = self.call('--guide', CHART, '--lang', 'zh', '-o', self.out,
                          answers='East\n23\n21\n\nWest\n26\n24\n\n\n', code=1)
