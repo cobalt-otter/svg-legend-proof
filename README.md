@@ -1,6 +1,6 @@
 # SVG Legend Proof
 
-[中文快速开始](README.zh-CN.md) · [Related tools and evidence](docs/related-tools.md) · [MIT](LICENSE)
+[中文快速开始](README.zh-CN.md) · [Related tools and evidence](docs/related-tools.md) · [MITNC-1.0](LICENSE)
 
 **Can a student still match each line or bar to its key on a grayscale handout?** Select neighboring series in a simple SVG. Get a local comparison, the gray values of the actual data marks and legend samples, and a warning when grays are close and the selected cues give no way to tell the series apart.
 
@@ -83,3 +83,5 @@ This is a limited check for grayscale handouts. It makes no assessment of color 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+本分支中本项目有权授权的原创材料使用 [MITNC-1.0](LICENSE)。已发布的旧版、第三方组件和单独标注许可的快照，均保留各自的原许可。

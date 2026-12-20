@@ -1,6 +1,6 @@
 # SVG Legend Proof · 讲义灰度核对
 
-[English quick start](README.md) · [现有工具与缺口](docs/related-tools.md) · [MIT 许可](LICENSE)
+[English quick start](README.md) · [现有工具与缺口](docs/related-tools.md) · [MITNC-1.0 许可证](LICENSE)
 
 **把彩色讲义换成灰度，学生还能把线和柱对应到图例吗？** 选出需要比较的相邻系列，工具会分别核对图中标记和图例样本，生成本地对照图、灰度数值和改图建议。
 
