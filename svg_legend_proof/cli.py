@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from .inventory import inventory, load_chart, read_file
 from .engine import analyze_chart
+from . import __version__
 
 MAP_LIMIT = 1024 * 1024
 
@@ -128,6 +129,24 @@ Exit codes · 退出码
   2  Input, output or cancellation / 输入输出错误或已取消"""
 
 
+def _machine_report(report):
+    """Stdout-only report plus traceability metadata; report.json stays unchanged."""
+    series = report["series"]
+    mismatched = sorted(s["name"] for s in series if s["mismatches"])
+    return {
+        **report,
+        "tool_version": __version__,
+        "mapping_summary": {
+            "series_count": len(series),
+            "series_names": sorted(s["name"] for s in series),
+            "mismatch_series_count": len(mismatched),
+            "mismatch_series_names": mismatched,
+            "pair_count": len(report["pairs"]),
+            "warning_pair_count": sum(bool(p["warning"]) for p in report["pairs"]),
+        },
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m svg_legend_proof", allow_abbrev=False,
@@ -140,8 +159,12 @@ def main(argv=None):
     mode.add_argument("--guide", action="store_true", help="select marks and keys by number / 交互向导")
     mode.add_argument("--list", action="store_true", help="list SVG references, colors and text")
     parser.add_argument("--lang", choices=["en", "zh"], default="en", help="prompts and summary")
+    parser.add_argument("--json", action="store_true",
+                        help="print report JSON and trace metadata to stdout / 向标准输出打印 JSON")
     args = parser.parse_args(argv)
     zh = args.lang == "zh"
+    if args.json and (args.list or args.guide):
+        parser.error("--json cannot be combined with --list or --guide")
     if args.svg is None:
         parser.print_help(sys.stderr)
         return 2
@@ -168,7 +191,11 @@ def main(argv=None):
         mapping = _read_map(args.mapping)
         report, color_svg, gray_svg = analyze_chart(load_chart(args.svg), args.svg.name, mapping)
         write_report(args.output, report, color_svg, gray_svg)
-        print_summary(report, args.output, args.lang)
+        if args.json:
+            # Pure ASCII stays valid JSON on legacy terminal encodings.
+            print(json.dumps(_machine_report(report), ensure_ascii=True, indent=2))
+        else:
+            print_summary(report, args.output, args.lang)
         return int(bool(report["warning_count"]))
     except (OSError, ValueError, RecursionError) as exc:
         print("错误" if zh else "error:", exc, file=sys.stderr)

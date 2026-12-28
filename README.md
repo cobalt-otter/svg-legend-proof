@@ -85,3 +85,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 本分支中本项目有权授权的原创材料使用 [MITNC-1.0](LICENSE)。已发布的旧版、第三方组件和单独标注许可的快照，均保留各自的原许可。
+
+### Machine-readable stdout (`--json`, v0.2.0)
+
+`python3 -m svg_legend_proof examples/mismatch.svg examples/mismatch.json -o proof-json --json` writes the report files first, then prints JSON to stdout and nothing else. It contains every `report.json` field at the top level plus `tool_version` and `mapping_summary` (`series_count`, sorted `series_names`, `mismatch_series_count`, sorted `mismatch_series_names`, `pair_count`, `warning_pair_count`). The saved `report.json` schema is unchanged. Exit codes remain 0 (no warnings), 1 (warnings, report written) and 2 (input, output or conflict error); failed report writes leave stdout empty. `--json` cannot be combined with `--list` or `--guide`.
+
+Inputs are parsed with a strict element and attribute allowlist; DTDs, entities, processing instructions, event handlers, scripts, stylesheets and external URLs are rejected. The offline HTML report embeds only a base64 SVG image and a restrictive Content-Security-Policy.
