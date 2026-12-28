@@ -6,14 +6,40 @@ from html import escape
 import re
 import xml.etree.ElementTree as ET
 
+from .svg import ATTRS, LOCAL, MARKERS, NS, PRESENTATION, TAGS, tag
+
 
 def _e(value):
     return escape(str(value))
 
 
+def _check_panel(root):
+    """Defense in depth for callers that pass unvalidated trees to render()."""
+    for element in root.iter():
+        kind = tag(element)
+        if element.tag not in {kind, f"{{{NS}}}{kind}"} or kind not in TAGS:
+            raise ValueError(f"unsupported element <{kind[:60]}> in chart")
+        for key, value in element.attrib.items():
+            if key not in ATTRS or key.lower().startswith("on"):
+                raise ValueError(f"unsupported attribute {key[:60]!r} in chart")
+            if key in MARKERS:
+                if value != "none" and not LOCAL.fullmatch(value):
+                    raise ValueError("only local marker references url(#id) are allowed")
+            elif key in PRESENTATION and "url(" in value.lower():
+                raise ValueError("external or non-marker url() paint is unsupported")
+
+
 def _panel(svg, prefix):
     """Scope local IDs (including marker references) to one chart."""
-    root = deepcopy(svg) if isinstance(svg, ET.Element) else ET.fromstring(svg)
+    if isinstance(svg, ET.Element):
+        root = deepcopy(svg)
+    else:
+        text = svg.lstrip("\ufeff").strip()
+        text = re.sub(r"^<\?xml\s+[^?]*\?>", "", text, count=1)
+        if "\0" in text or re.search(r"<!\s*(DOCTYPE|ENTITY)|<\?", text, re.I):
+            raise ValueError("DTDs, entities and processing instructions are unsupported")
+        root = ET.fromstring(text)
+    _check_panel(root)
     _, _, width, height = map(float, re.split(r"[\s,]+", root.attrib["viewBox"].strip()))
     for element in root.iter():
         if "id" in element.attrib:

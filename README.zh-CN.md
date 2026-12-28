@@ -83,3 +83,7 @@ python3 -m svg_legend_proof chart.svg proof-mine/map.json -o proof-again
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+### 机器可读标准输出（`--json`）
+
+在输出目录后加 `--json`：工具照常写好报告文件，再只向标准输出打印 JSON（包含 `report.json` 全部字段及 `tool_version`、`mapping_summary` 汇总元数据），磁盘上的 `report.json` 不变。退出码仍为 0（无警示）、1（有警示）或 2（输入/输出/参数冲突错误，此时标准输出为空）。`--json` 不能与 `--list` 或 `--guide` 同用。
